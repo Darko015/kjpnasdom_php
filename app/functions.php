@@ -60,6 +60,15 @@ function current_canonical_url(): string
     return rtrim(SITE_URL, '/') . ($path === '/' ? '/' : rtrim($path, '/'));
 }
 
+function same_text(string $a, string $b): bool
+{
+    $norm = static function (string $text): string {
+        return rtrim(trim(preg_replace('/\s+/u', ' ', $text) ?? $text), '. ');
+    };
+
+    return $norm($a) === $norm($b);
+}
+
 function is_safe_slug(string $slug): bool
 {
     return (bool) preg_match('/^[A-Za-z0-9_-]+$/', $slug);
@@ -252,7 +261,9 @@ function render_news_cards(array $items): void
                         <time class="obavestenje-date"<?= $iso !== '' ? ' datetime="' . e($iso) . '"' : '' ?>><?= e($item['date']) ?></time>
                     <?php endif; ?>
                     <h3 class="obavestenje-title"><?= e($item['title']) ?></h3>
-                    <p class="obavestenje-excerpt"><?= e($item['summary']) ?></p>
+                    <?php if ($item['summary'] !== '' && !same_text($item['summary'], $item['title'])): ?>
+                        <p class="obavestenje-excerpt"><?= e($item['summary']) ?></p>
+                    <?php endif; ?>
                     <span class="obavestenje-more">Опширније &rarr;</span>
                 </div>
             </a>

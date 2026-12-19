@@ -3,6 +3,9 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^kjpnasdom\.rs$ [NC]
+    RewriteRule ^(.*)$ https://www.kjpnasdom.rs/$1 [R=301,L]
+    RewriteRule ^vesti/legacy_udomipsa/?$ /vesti/prva_vest [R=301,L]
     RewriteRule ^SAJT - [F,L]
     RewriteRule ^vesti/([A-Za-z0-9_-]+)/?$ vesti.php?slug=$1 [L,QSA]
     RewriteRule ^arhiva-obavestenja/?$ arhiva-obavestenja.php [L,QSA]

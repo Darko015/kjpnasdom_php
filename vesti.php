@@ -21,6 +21,11 @@ if ($news === null) {
 }
 
 render_header($news['title'], '', $news['summary']);
+
+$showSummary = $news['summary'] !== '' && !same_text($news['summary'], $news['title']);
+$showContent = $news['content'] !== ''
+    && !same_text($news['content'], $news['title'])
+    && !($showSummary && same_text($news['content'], $news['summary']));
 ?>
 
 <section class="news-page">
@@ -30,7 +35,7 @@ render_header($news['title'], '', $news['summary']);
             <?php if ($news['date'] !== ''): ?><time class="news-date"><?= e($news['date']) ?></time><?php endif; ?>
         </header>
 
-        <?php if ($news['summary'] !== ''): ?>
+        <?php if ($showSummary): ?>
             <p class="news-summary"><?= e($news['summary']) ?></p>
         <?php endif; ?>
 
@@ -49,7 +54,7 @@ render_header($news['title'], '', $news['summary']);
             </div>
         <?php endif; ?>
 
-        <?php if ($news['content'] !== ''): ?>
+        <?php if ($showContent): ?>
             <div class="news-content">
                 <?php foreach (preg_split('/\R{2,}/u', trim($news['content'])) ?: [] as $paragraph): ?>
                     <p><?= nl2br(e($paragraph)) ?></p>
